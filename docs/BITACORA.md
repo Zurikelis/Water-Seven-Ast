@@ -1,5 +1,12 @@
 # Bitácora
 
+### 2026-12-02 · Backend + Frontend · Versión 0.2.0 y versión visible en el sidebar
+- Pidió: responsable (eligió 0.2.0: Mizu es funcionalidad nueva).
+- Qué: `Backend/package.json` (y su `package-lock.json`) pasa de 0.1.7 a 0.2.0; es la versión que devuelve `GET /health` y que ya imprimen recibos y reportes. El sidebar muestra «Versión X» debajo del correo de la persona (`NavUser`), leída de `/health` con `useVersionSistema`; si no se puede leer, la línea no aparece.
+- Archivos: `Backend/package.json`, `Backend/package-lock.json`, `Frontend/src/components/nav-user.tsx`.
+- Verificación: `tsc -b` y `oxlint` del Frontend sin errores. Sin prueba visual ni E2E.
+- Límites: implementado localmente; sin commit, CI ni QA. Se ve tras reiniciar el Backend (lee la versión al arrancar).
+
 ### 2026-12-02 · Backend + Frontend + DBA (excepción de carril autorizada) · Mizu funcional con Gemini, historial privado, temas y animación
 - Pidió: responsable; autorizó Frontend y Backend en esta ocasión (RULES §1.1) y actuó como DBA en la rama Neon `Branch-Equipo-Miguel` (proyecto aislado). Implementación con Codex CLI como subagente (`workspace-write` con plan aprobado) y revisión de Claude (diff y pruebas).
 - Qué: API `POST /juntas/:juntaId/asistente-ia/consultas` con function calling estricto por el endpoint compatible OpenAI (Gemini `gemini-3.5-flash-lite`, plan gratuito; un reintento ante 429/503 dentro de 15 s), `ia.consultar` más el permiso del módulo, segunda autorización tras el proveedor, texto armado por plantillas y límite de 20 consultas por minuto. Historial privado por usuario y junta: listar, abrir, borrar y guardar cada turno en una transacción; cifras ocultas si ya no hay permiso del módulo; purga de 90 días sin actividad al arrancar y cada 24 h. Pantalla: historial con grupos por fecha, nuevo chat, borrado con confirmación, plegable en escritorio (preferencia en `localStorage`) y Sheet en móvil; preguntas sugeridas por capacidad en acordeón (se conservan a pedido del responsable); escenario de Mizu con tokens del tema y animación por estados (reposo, pensando, alegre, confundido) que respeta reducir movimiento; imagen de 1,8 MB a 176 KB (320 px, fondo transparente). Retirado `ia-mock.ts`.
