@@ -1,4 +1,4 @@
-import { CalendarRangeIcon, CircleAlertIcon, SendIcon, UsersIcon, WalletIcon } from "lucide-react"
+import { CalendarRangeIcon, CircleAlertIcon, CopyIcon, SendIcon, UsersIcon, WalletIcon } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 
 import { useAuth } from "@/components/auth-provider"
@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Skeleton } from "@/components/ui/skeleton"
 import { Textarea } from "@/components/ui/textarea"
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip"
+import { avisar } from "@/lib/avisar"
 import { CAPACIDADES, CONVERSACION_EJEMPLO, type CodigoCapacidad, type MensajeIA, type RespuestaIA } from "@/lib/modulos/ia-mock"
 
 // MAQUETADO: sin lógica. Todo lo que se ve sale de datos de ejemplo (lib/modulos/ia-mock.ts).
@@ -86,10 +88,22 @@ function Burbuja({ m }: { m: MensajeIA }) {
     {esUsuario
       ? <Avatar className="size-9"><AvatarFallback>Tú</AvatarFallback></Avatar>
       : <AvatarAsistente className="size-9" />}
-    <div className={`flex max-w-[85%] flex-col gap-2 ${esUsuario ? "items-end" : "items-start"}`}>
+    <div className={`flex flex-col gap-2 ${esUsuario ? "max-w-[85%] items-end" : "w-full max-w-lg items-start"}`}>
       <div className={`rounded-2xl px-4 py-2.5 text-sm ${esUsuario ? "bg-primary text-primary-foreground" : "bg-muted"}`}>{m.texto}</div>
       {m.rol === "asistente" && <div className="w-full"><TarjetaRespuesta r={m.respuesta} /></div>}
-      <span className="text-xs text-muted-foreground">{m.hora}</span>
+      <div className="flex items-center gap-1 text-xs text-muted-foreground">
+        <span>{m.hora}</span>
+        {/* Copiar en todos los mensajes: en los de Mizu copia el resumen en texto (útil para pegarlo en un informe o chat). */}
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button type="button" variant="ghost" size="icon-xs" aria-label={esUsuario ? "Copiar mensaje" : "Copiar respuesta"}
+              onClick={() => { void navigator.clipboard.writeText(m.texto).then(() => avisar.exito(esUsuario ? "Mensaje copiado" : "Respuesta copiada"), () => avisar.error("No se pudo copiar")) }}>
+              <CopyIcon />
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>{esUsuario ? "Copiar mensaje" : "Copiar respuesta"}</TooltipContent>
+        </Tooltip>
+      </div>
     </div>
   </div>
 }
