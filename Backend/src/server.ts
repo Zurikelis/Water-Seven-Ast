@@ -3,6 +3,7 @@ import { loadConfig } from './config/env.js';
 import { createSecurityRuntime } from './security/runtime.js';
 import { purgeDays,purgeSolicitudesIp,startIpPurge } from './modules/registro/ip-purge.js';
 import { startInvitacionesPurge } from './modules/invitaciones/purge.js';
+import { startConversacionesIaPurge } from './modules/asistente-ia/purge.js';
 
 const config = loadConfig(process.env);
 const security = await createSecurityRuntime(process.env, config.corsOrigins);
@@ -11,7 +12,11 @@ if (security) {
   const days=purgeDays(process.env.PURGE_IP_DAYS);
   const stop=startIpPurge(() => purgeSolicitudesIp(security.runtime.service.repository.pool,days),message => app.log.error(message));
   const stopInvitaciones=startInvitacionesPurge(security.runtime.service.repository.pool,message=>app.log.error(message));
-  app.addHook('onClose',async () => { await Promise.all([stop(),stopInvitaciones()]); await security.close(); });
+  const stopConversacionesIa = startConversacionesIaPurge(security.runtime.service.repository.pool, message => app.log.error(message));
+  app.addHook('onClose', async () => {
+    await Promise.all([stop(), stopInvitaciones(), stopConversacionesIa()]);
+    await security.close();
+  });
 }
 for (const signal of ['SIGINT', 'SIGTERM'] as const) {
   process.once(signal, () => { void app.close(); });

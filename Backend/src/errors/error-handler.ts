@@ -34,6 +34,8 @@ const defaultMessages: Record<Exclude<ErrorCode, 'VALIDATION_ERROR'>, string> = 
   USUARIO_EN_USO: 'El nombre de usuario ya está en uso',
   ALMACENAMIENTO_NO_CONFIGURADO: 'El almacenamiento de fotos no está configurado',
   ALMACENAMIENTO_NO_DISPONIBLE: 'El almacenamiento no está disponible',
+  ASISTENTE_IA_NO_CONFIGURADO: 'El asistente de IA no está configurado',
+  ASISTENTE_IA_NO_DISPONIBLE: 'El asistente de IA no está disponible en este momento',
   BAD_REQUEST: 'Petición mal formada',
   UNAUTHORIZED: 'No autenticado',
   FORBIDDEN: 'No tiene permisos para esta acción',

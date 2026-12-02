@@ -43,6 +43,12 @@ const envSchema = z.object({
   AWS_REGION: emptyAsUnset(z.string().min(1).optional()),
   FOTOS_PERFIL_BUCKET: emptyAsUnset(z.string().min(3).max(63).default('fotos-perfil')),
   SELLOS_BUCKET: emptyAsUnset(z.string().min(3).max(63).default('sellos-juntas')),
+  OPENAI_API_KEY: z.string().trim().transform(value => value || undefined).optional(),
+  OPENAI_MODEL: z.string().trim().transform(value => value || undefined).optional(),
+  OPENAI_BASE_URL: emptyAsUnset(z.url({ protocol: /^https?$/ }).default('https://api.openai.com/v1')),
+}).refine(env => !env.OPENAI_API_KEY || !!env.OPENAI_MODEL, {
+  path: ['OPENAI_MODEL'],
+  message: 'Es obligatorio cuando se configura OPENAI_API_KEY',
 });
 
 export type AppConfig = {
@@ -58,8 +64,10 @@ export type AppConfig = {
   fotosPerfil?: FotosPerfilConfig;
   /** Sello de la junta para los recibos: mismo almacenamiento y credenciales que las fotos de perfil, otro bucket. */
   sellosRecibo?: FotosPerfilConfig;
+  openAi?: OpenAiConfig;
 };
 export type FotosPerfilConfig = { endpoint:string;accessKeyId:string;secretAccessKey:string;region:string;bucket:string };
+export type OpenAiConfig = { apiKey: string; model: string; baseUrl: string };
 
 export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
   const result = envSchema.safeParse(env);
@@ -72,6 +80,7 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
   }
 
   const { NODE_ENV, HOST, PORT, CORS_ORIGINS, BODY_LIMIT, EXPOSE_ERRORS, API_PREFIX, FRONTEND_DIST, TRUST_PROXY } = result.data;
+  const { OPENAI_API_KEY, OPENAI_MODEL, OPENAI_BASE_URL } = result.data;
   return {
     nodeEnv: NODE_ENV,
     host: HOST,
@@ -82,6 +91,9 @@ export function loadConfig(env: NodeJS.ProcessEnv): AppConfig {
     ...(API_PREFIX ? { apiPrefix: API_PREFIX } : {}),
     ...(FRONTEND_DIST ? { frontendDist: FRONTEND_DIST } : {}),
     ...(TRUST_PROXY !== undefined ? { trustProxy: TRUST_PROXY === 'true' } : {}),
+    ...(OPENAI_API_KEY && OPENAI_MODEL ? {
+      openAi: { apiKey: OPENAI_API_KEY, model: OPENAI_MODEL, baseUrl: OPENAI_BASE_URL },
+    } : {}),
     ...(result.data.AWS_ENDPOINT_URL_S3 && result.data.AWS_ACCESS_KEY_ID && result.data.AWS_SECRET_ACCESS_KEY && result.data.AWS_REGION ? {
       fotosPerfil:{endpoint:result.data.AWS_ENDPOINT_URL_S3,accessKeyId:result.data.AWS_ACCESS_KEY_ID,secretAccessKey:result.data.AWS_SECRET_ACCESS_KEY,
         region:result.data.AWS_REGION,bucket:result.data.FOTOS_PERFIL_BUCKET},

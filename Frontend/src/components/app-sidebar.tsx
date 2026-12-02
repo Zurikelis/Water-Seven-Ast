@@ -68,8 +68,7 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
       titulo: "General",
       entradas: [
         { title: "Dashboard", url: "/dashboard", icon: LayoutDashboardIcon, allowed: true },
-        // TODO(Backend/DBA): condicionar al permiso `ia.consultar` cuando exista.
-        { title: "Asistente IA", url: "/asistente-ia", icon: SparklesIcon, allowed: true },
+        { title: "Asistente IA", url: "/asistente-ia", icon: SparklesIcon, allowed: !auth.session?.user.superadmin && auth.can("ia.consultar") },
       ],
     },
     {

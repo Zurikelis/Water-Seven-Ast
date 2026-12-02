@@ -1,6 +1,6 @@
 # Índice de solicitudes de traspaso
 
-Actualizado: 2026-11-25. Generado con `node docs/solicitudes/generar-indice.mjs`. Regla: RULES §5 (trazabilidad de solicitudes). El nombre del archivo no cambia; el estado vive en la línea `Estado:` de cada solicitud. Estados: `pendiente`, `en curso`, `atendida`, `rechazada`.
+Actualizado: 2026-12-02. Generado con `node docs/solicitudes/generar-indice.mjs`. Regla: RULES §5 (trazabilidad de solicitudes). El nombre del archivo no cambia; el estado vive en la línea `Estado:` de cada solicitud. Estados: `pendiente`, `en curso`, `atendida`, `rechazada`.
 
 ## Para DBA
 | Archivo | Fecha | Urgencia | Estado | Resolución |
@@ -18,9 +18,11 @@ Actualizado: 2026-11-25. Generado con `node docs/solicitudes/generar-indice.mjs`
 | `dba/2026-11-18T09-10-09-almacenamiento-firma-sello-junta.md` | 2026-11-18 | baja | pendiente | — |
 | `dba/2026-11-18T23-05-51-restricciones-unicas-y-tiempos-de-pago.md` | 2026-11-18 | media | atendida | 2026-11-18 — revisión de solo lectura del DBA, sin cambios. |
 | `dba/2026-11-19T13-26-20-bitacora-cambios-antes-y-despues.md` | 2026-11-19 | media | en curso | 2026-11-19 — el DBA respondió (script 025 para pagos, anulación, suspensión y reconexión; sin cambio en fn_registrar_pago; índices: no por ahora, volver a medir hacia 50 000 eventos). 2026-11-22 — comprobado en solo lectura: 025 aplicado en development; QA y production pendientes. Se cierra como atendida cuando esté en las tres ramas. |
-| `dba/2026-11-22T22-10-00-conciliaciones-funcion-estado-y-reportes.md` | 2026-11-22 | media | en curso | 2026-11-23 — núcleo 027 aplicado en development; lo pendiente continúa en dba/2026-11-23T10-41-38-conciliaciones-piezas-pendientes-027.md. |
-| `dba/2026-11-23T10-41-38-conciliaciones-piezas-pendientes-027.md` | 2026-11-23 | alta | en curso | 2026-11-23 — 028 en development cubre D1–D4, D6 y D7; 2026-11-24 D8 atendido (026–028 en qa y production); pendiente D5 (orden de locks). |
-| `dba/2026-11-26T08-31-42-categorias-financieras-por-junta.md` | 2026-11-26 | baja | pendiente | — (mejora para después) |
+| `dba/2026-11-22T22-10-00-conciliaciones-funcion-estado-y-reportes.md` | 2026-11-22 | media | en curso | 2026-11-23 — núcleo 027 aplicado en development (tablas, fn_generar_conciliacion de 7 parámetros, vistas, triggers); lo que falta sigue en dba/2026-11-23T10-41-38-conciliaciones-piezas-pendientes-027.md. |
+| `dba/2026-11-23T10-41-38-conciliaciones-piezas-pendientes-027.md` | 2026-11-23 | alta | en curso | 2026-11-23 — el DBA entregó el 028 en development (idempotencia dentro de fn_generar_conciliacion, previa, problemas, vigente, cuentas_del_mes, vw_recaudacion_mensual, CO008 superadmin, CO010–CO013): D1–D4, D6 y D7 atendidos. Pendientes: D5 (orden de locks frente a pagos y gastos). 2026-11-24: D8 atendido, 026–028 presentes en qa y production (comprobado en solo lectura, esquema igual a development). |
+| `dba/2026-11-26T08-31-42-categorias-financieras-por-junta.md` | 2026-11-26 | baja | pendiente | — (mejora para después; no bloquea la entrega actual) |
+| `dba/2026-12-02T02-23-31-permiso-ia-consultar.md` | 2026-12-02 | alta | atendida | 2026-12-02 — aplicado por el responsable (DBA) en `Branch-Equipo-Miguel`; verificado en solo lectura: 36 permisos e `ia.consultar` en los 7 roles admin_jN, ningún otro rol. |
+| `dba/2026-12-02T03-24-37-historial-asistente-ia.md` | 2026-12-02 | alta | atendida | 2026-12-02 — aplicado por el responsable (DBA) en `Branch-Equipo-Miguel` (verificación: 2 tablas, purga devuelve 0); referencia regenerada con db:pull: 44 tablas, 20 vistas, 63 rutinas, 35 triggers. |
 
 ## Para Backend
 | Archivo | Fecha | Urgencia | Estado | Resolución |
@@ -35,12 +37,12 @@ Actualizado: 2026-11-25. Generado con `node docs/solicitudes/generar-indice.mjs`
 | `backend/2026-11-18T09-10-09-firma-sello-recibos.md` | 2026-11-18 | baja | atendida | 2026-11-19 — implementada localmente: `GET\|PUT\|DELETE /juntas/:juntaId/sello-recibo` y `GET .../imagen` (módulo `Backend/src/modules/sello-recibo/`), con validación del PNG sin dependencias nuevas, `cobros.ver` para leer y `juntas.editar` para cambiar, auditoría `CARGAR_SELLO_JUNTA` y `QUITAR_SELLO_JUNTA` sin bytes, clave ni hash, y compensación del objeto. Tabla `juntas_sellos` del DBA (development y qa; production pendiente) y bucket `SELLOS_BUCKET` (`sellos-juntas`). No se despliega en un entorno sin la tabla ni el bucket (SPEC T41). Contrato en `frontend/2026-11-19T05-00-00-contrato-sello-cuenta-version-y-suspension.md`. |
 | `backend/2026-11-18T09-27-39-cobrador-en-recibos.md` | 2026-11-18 | baja | atendida | 2026-11-19 — implementada localmente: `registradoPor {primerNombre, primerApellido, rol\|null}` en alta, detalle y lista de pagos, con el rol vigente activo en la junta del pago (decisión del responsable: rol vigente por ahora, sin DBA). La instantánea del rol al cobrar queda diferida (columnas en `pagos`, solicitud al DBA para después). Contrato publicado en `frontend/2026-11-19T03-45-00-contrato-registrado-por-en-recibos.md`. |
 | `backend/2026-11-22T21-45-00-dni-completo-en-reportes-de-abonados.md` | 2026-11-22 | baja | pendiente | — |
-| `backend/2026-11-22T22-12-00-api-conciliaciones.md` | 2026-11-22 | media | atendida | 2026-11-23 — API (PR #50/#51, SQL 028) y Frontend conectados; implementado localmente, CI y QA pendientes. |
-| `backend/2026-11-23T23-40-00-fixture-vistas-conciliaciones-y-truncate-en-e2e.md` | 2026-11-23 | alta | atendida | 2026-11-24 — resuelta por el PR #53: vistas por rondas (B64) y reinicio con `session_replication_role` local (B62) en Backend y en las 11 E2E. |
-| `backend/2026-11-24T16-40-54-usuario-al-aceptar-invitacion-y-campo-en-desbordes.md` | 2026-11-24 | media | pendiente | — |
-| `backend/2026-11-25T00-11-16-fecha-de-pago-futura.md` | 2026-11-25 | media | pendiente | — |
-| `backend/2026-12-01T10-00-00-api-asistente-ia.md` | 2026-12-01 | media | pendiente | — |
-| `backend/2026-11-25T01-05-00-categorias-y-destino-contable-con-finanzas-editar.md` | 2026-11-25 | alta | rechazada | 2026-11-25 — retirada por el solicitante: las categorías son un catálogo global, no por junta; se espera nueva decisión. |
+| `backend/2026-11-22T22-12-00-api-conciliaciones.md` | 2026-11-22 | media | atendida | 2026-11-23 — API implementada (PR #50 lecturas, #51 generación) sobre SQL 028 y Frontend conectado (historial, asistente, detalle, reportes); datos de ejemplo retirados. Cambios al contrato original: origen cuenta\|banco en lugar de cuentaIds, sin «dejar fuera» (pendientes bloquean), Idempotency-Key obligatoria, reemplazaId explícito, IDs bigint como texto. Implementado y verificado localmente; CI, QA y despliegue pendientes. |
+| `backend/2026-11-23T23-40-00-fixture-vistas-conciliaciones-y-truncate-en-e2e.md` | 2026-11-23 | alta | atendida | 2026-11-24 — resuelta en develop por el PR #53. (1) B64: `restoreDevelopmentViews` crea las vistas por rondas, reintenta 42P01 y lanza el error real si una ronda no avanza; `dev:security-demo` responde `/health` 200. (2) B62: forma aprobada = `SET LOCAL session_replication_role = replica` solo en la transacción del reinicio, con helpers `reiniciarDatosDePrueba` (Backend/test/helpers.ts) y `reiniciarDatos`/`vaciarTablas` (Frontend/e2e/fixtures.ts), ya aplicados en las 11 especificaciones; la inmutabilidad sigue activa durante las pruebas. Las suites que reconstruyen el fixture (p. ej. security V10/V25) fallan si una vista vuelve a crearse antes de su dependencia. E2E: 241 pasan; 9 de reportes de Frontend fallan por otra causa (aviso enviado). |
+| `backend/2026-11-24T16-40-54-usuario-al-aceptar-invitacion-y-campo-en-desbordes.md` | 2026-11-24 | media | pendiente | (fecha y motivo al cambiar de estado; se refleja en `docs/solicitudes/INDICE.md`) |
+| `backend/2026-11-25T00-11-16-fecha-de-pago-futura.md` | 2026-11-25 | media | pendiente | (fecha y motivo al cambiar de estado; se refleja en `docs/solicitudes/INDICE.md`) |
+| `backend/2026-11-25T01-05-00-categorias-y-destino-contable-con-finanzas-editar.md` | 2026-11-25 | alta | rechazada | 2026-11-25 — retirada por el solicitante: la premisa era incorrecta. `categorias_financieras` es un catálogo **global** (sin `junta_id`; único por nombre y tipo en toda la plataforma), por eso solo el superadmin lo edita. Permitir que el administrador de una junta lo cambie afectaría a todas las juntas. Queda a la espera de una nueva decisión del responsable (ver bitácora del 2026-11-25). |
+| `backend/2026-12-01T10-00-00-api-asistente-ia.md` | 2026-12-01 | media | atendida | 2026-12-02 — API implementada (`Backend/src/modules/asistente-ia/`): POST de consultas con Gemini por el endpoint compatible OpenAI, `ia.consultar` más el permiso del módulo, rechazo en 200, superadmin 403, rango inclusivo y dinero como texto; además historial privado (V77). Contrato en SPEC I.asistente y V74–V77; probado por el responsable contra `Branch-Equipo-Miguel`. |
 
 ## Para Frontend
 | Archivo | Fecha | Urgencia | Estado | Resolución |
@@ -70,7 +72,7 @@ Sin solicitudes.
 
 ## Resumen por estado
 - rechazada: 2
-- atendida: 33
+- atendida: 36
 - en curso: 4
 - pendiente: 8
 

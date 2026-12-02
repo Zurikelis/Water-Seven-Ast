@@ -309,7 +309,7 @@ it.skipIf(!process.env.TEST_DATABASE_URL)('T6 real: dos solicitudes de mismo nom
 });
 
 
-it('E1: aprobación valida DNI, oculta titular y crea los cinco roles con 35 permisos', async () => {
+it('E1: aprobación valida DNI, oculta titular y crea los cinco roles con 36 permisos', async () => {
   await submit(); const root=await f.token('demo.root');
   for(const dni of ['', '123', 'abcdefghijklm']) expect((await resolveRequest('aprobacion',root,1,{dni})).statusCode).toBe(400);
   const duplicate=await resolveRequest('aprobacion',root,1,{dni:'0801199900002'});
@@ -320,7 +320,7 @@ it('E1: aprobación valida DNI, oculta titular y crea los cinco roles con 35 per
   expect(approved.statusCode,approved.body).toBe(200);
   const junta=approved.json().juntaId;
   expect((await f.db.query('SELECT count(*)::int AS n FROM roles WHERE junta_id=$1',[junta])).rows[0]).toEqual({n:5});
-  expect((await f.db.query('SELECT count(*)::int AS n FROM roles_permisos rp JOIN roles r USING(rol_id) WHERE r.junta_id=$1',[junta])).rows[0]).toEqual({n:35});
+  expect((await f.db.query('SELECT count(*)::int AS n FROM roles_permisos rp JOIN roles r USING(rol_id) WHERE r.junta_id=$1',[junta])).rows[0]).toEqual({n:36});
 });
 
 it('E1: la purga solo borra IP de solicitudes resueltas antiguas', async () => {

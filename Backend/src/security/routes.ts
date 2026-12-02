@@ -11,6 +11,7 @@ import { AppError } from '../errors/app-error.js';
 import { errorResponseSchema } from '../errors/error-schema.js';
 import type { SecurityService } from './service.js';
 import { knownPermissions } from './policy.js';
+import type { ClienteOpenAi } from '../modules/asistente-ia/openai.js';
 
 export type SecurityRuntime = {
   service: SecurityService; secureCookie: boolean; sameSite: 'lax' | 'strict' | 'none';
@@ -40,7 +41,7 @@ const memberParams = z.object({ juntaId: id, usuarioId: id });
 const bearerSecurity = [{ bearerAuth: [] }];
 const cookieName = 'water7_refresh';
 
-export async function registerSecurity(app: FastifyInstance, runtime: SecurityRuntime, apiPrefix = '') {
+export async function registerSecurity(app: FastifyInstance, runtime: SecurityRuntime, apiPrefix = '', openAi?: ClienteOpenAi) {
   await app.register(cookie);
   await app.register(rateLimit, {
     global: false,
@@ -220,7 +221,7 @@ export async function registerSecurity(app: FastifyInstance, runtime: SecurityRu
   };
 await app.register(routes);
 await registerSprint1(app, service);
-await registerOperacion(app, service);
+await registerOperacion(app, service, openAi);
 await registerFinanzasRoutes(app, service);
 registerConciliaciones(app, service);
 }
