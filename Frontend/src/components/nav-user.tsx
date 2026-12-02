@@ -1,5 +1,6 @@
 import { useState } from "react"
 import { useFotoPerfil } from "@/hooks/use-foto-perfil"
+import { useVersionSistema } from "@/hooks/use-version-sistema"
 import { logout } from "@/lib/api"
 import {
   Avatar,
@@ -34,6 +35,7 @@ export function NavUser({
   }
 }) {
   const foto = useFotoPerfil()
+  const version = useVersionSistema(true)
   const { isMobile } = useSidebar()
   const navigate = useNavigate()
   const [busy, setBusy] = useState(false)
@@ -65,6 +67,9 @@ export function NavUser({
                 <span className="truncate text-xs text-muted-foreground">
                   {user.email}
                 </span>
+                {version && (
+                  <span className="truncate text-xs text-muted-foreground">Versión {version}</span>
+                )}
               </div>
               <EllipsisVerticalIcon className="ml-auto size-4" />
             </SidebarMenuButton>
