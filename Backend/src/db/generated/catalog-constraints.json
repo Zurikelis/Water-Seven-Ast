@@ -1,0 +1,1884 @@
+{
+  "foreignKeys": [
+    {
+      "name": "abonados_junta_id_fkey",
+      "table_name": "abonados",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "asambleas_junta_id_fkey",
+      "table_name": "asambleas",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "asambleas_usuario_id_fkey",
+      "table_name": "asambleas",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "asistencias_junta_id_fkey",
+      "table_name": "asistencias",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "asistencias_usuario_id_fkey",
+      "table_name": "asistencias",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "fk_asistencias_asamblea",
+      "table_name": "asistencias",
+      "target": "asambleas",
+      "definition": "FOREIGN KEY (asamblea_id, junta_id) REFERENCES asambleas(asamblea_id, junta_id)",
+      "columns_from": [
+        "asamblea_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "asamblea_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_asistencias_conexion",
+      "table_name": "asistencias",
+      "target": "conexiones",
+      "definition": "FOREIGN KEY (conexion_id, junta_id) REFERENCES conexiones(conexion_id, junta_id)",
+      "columns_from": [
+        "conexion_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "conexion_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "bitacora_junta_id_fkey",
+      "table_name": "bitacora",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "bitacora_usuario_id_fkey",
+      "table_name": "bitacora",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "calendario_distribucion_junta_id_fkey",
+      "table_name": "calendario_distribucion",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_calendario_sector",
+      "table_name": "calendario_distribucion",
+      "target": "sectores",
+      "definition": "FOREIGN KEY (sector_id, junta_id) REFERENCES sectores(sector_id, junta_id)",
+      "columns_from": [
+        "sector_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "sector_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "calles_junta_id_fkey",
+      "table_name": "calles",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_calles_sector",
+      "table_name": "calles",
+      "target": "sectores",
+      "definition": "FOREIGN KEY (sector_id, junta_id) REFERENCES sectores(sector_id, junta_id)",
+      "columns_from": [
+        "sector_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "sector_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "cargos_junta_id_fkey",
+      "table_name": "cargos",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "cargos_usuario_id_fkey",
+      "table_name": "cargos",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "fk_cargos_asamblea",
+      "table_name": "cargos",
+      "target": "asambleas",
+      "definition": "FOREIGN KEY (asamblea_id, junta_id) REFERENCES asambleas(asamblea_id, junta_id)",
+      "columns_from": [
+        "asamblea_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "asamblea_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_cargos_conexion",
+      "table_name": "cargos",
+      "target": "conexiones",
+      "definition": "FOREIGN KEY (conexion_id, junta_id) REFERENCES conexiones(conexion_id, junta_id)",
+      "columns_from": [
+        "conexion_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "conexion_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "categorias_financieras_junta_id_fkey",
+      "table_name": "categorias_financieras",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "conexion_estado_historial_junta_id_fkey",
+      "table_name": "conexion_estado_historial",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "conexion_estado_historial_usuario_id_fkey",
+      "table_name": "conexion_estado_historial",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "fk_historial_conexion",
+      "table_name": "conexion_estado_historial",
+      "target": "conexiones",
+      "definition": "FOREIGN KEY (conexion_id, junta_id) REFERENCES conexiones(conexion_id, junta_id)",
+      "columns_from": [
+        "conexion_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "conexion_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "conexiones_junta_id_fkey",
+      "table_name": "conexiones",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_conexiones_abonado",
+      "table_name": "conexiones",
+      "target": "abonados",
+      "definition": "FOREIGN KEY (abonado_id, junta_id) REFERENCES abonados(abonado_id, junta_id)",
+      "columns_from": [
+        "abonado_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "abonado_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_conexiones_calle",
+      "table_name": "conexiones",
+      "target": "calles",
+      "definition": "FOREIGN KEY (calle_id, junta_id) REFERENCES calles(calle_id, junta_id)",
+      "columns_from": [
+        "calle_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "calle_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_conexiones_tarifa",
+      "table_name": "conexiones",
+      "target": "tipos_tarifa",
+      "definition": "FOREIGN KEY (tipo_tarifa_id, junta_id) REFERENCES tipos_tarifa(tipo_tarifa_id, junta_id)",
+      "columns_from": [
+        "tipo_tarifa_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "tipo_tarifa_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "cuentas_bancarias_junta_id_fkey",
+      "table_name": "cuentas_bancarias",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_fotos_mantenimiento",
+      "table_name": "fotos_incidencia",
+      "target": "mantenimientos",
+      "definition": "FOREIGN KEY (mantenimiento_id, junta_id) REFERENCES mantenimientos(mantenimiento_id, junta_id)",
+      "columns_from": [
+        "mantenimiento_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "mantenimiento_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_fotos_reclamo",
+      "table_name": "fotos_incidencia",
+      "target": "reclamos",
+      "definition": "FOREIGN KEY (reclamo_id, junta_id) REFERENCES reclamos(reclamo_id, junta_id)",
+      "columns_from": [
+        "reclamo_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "reclamo_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fotos_incidencia_junta_id_fkey",
+      "table_name": "fotos_incidencia",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "informes_trimestrales_generado_por_fkey",
+      "table_name": "informes_trimestrales",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (generado_por) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "generado_por"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "informes_trimestrales_junta_id_fkey",
+      "table_name": "informes_trimestrales",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_interrupciones_sector",
+      "table_name": "interrupciones",
+      "target": "sectores",
+      "definition": "FOREIGN KEY (sector_id, junta_id) REFERENCES sectores(sector_id, junta_id)",
+      "columns_from": [
+        "sector_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "sector_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "interrupciones_junta_id_fkey",
+      "table_name": "interrupciones",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "interrupciones_usuario_id_fkey",
+      "table_name": "interrupciones",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "junta_configuracion_junta_id_fkey",
+      "table_name": "junta_configuracion",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_justificaciones_asamblea",
+      "table_name": "justificaciones",
+      "target": "asambleas",
+      "definition": "FOREIGN KEY (asamblea_id, junta_id) REFERENCES asambleas(asamblea_id, junta_id)",
+      "columns_from": [
+        "asamblea_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "asamblea_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_justificaciones_conexion",
+      "table_name": "justificaciones",
+      "target": "conexiones",
+      "definition": "FOREIGN KEY (conexion_id, junta_id) REFERENCES conexiones(conexion_id, junta_id)",
+      "columns_from": [
+        "conexion_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "conexion_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "justificaciones_junta_id_fkey",
+      "table_name": "justificaciones",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "justificaciones_usuario_id_fkey",
+      "table_name": "justificaciones",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "fk_mantenimientos_movimiento",
+      "table_name": "mantenimientos",
+      "target": "movimientos",
+      "definition": "FOREIGN KEY (movimiento_id, junta_id) REFERENCES movimientos(movimiento_id, junta_id)",
+      "columns_from": [
+        "movimiento_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "movimiento_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "mantenimientos_junta_id_fkey",
+      "table_name": "mantenimientos",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "mantenimientos_usuario_id_fkey",
+      "table_name": "mantenimientos",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "fk_movimientos_categoria",
+      "table_name": "movimientos",
+      "target": "categorias_financieras",
+      "definition": "FOREIGN KEY (categoria_id, tipo, junta_id) REFERENCES categorias_financieras(categoria_id, tipo, junta_id)",
+      "columns_from": [
+        "categoria_id",
+        "tipo",
+        "junta_id"
+      ],
+      "columns_to": [
+        "categoria_id",
+        "tipo",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_movimientos_cuenta",
+      "table_name": "movimientos",
+      "target": "cuentas_bancarias",
+      "definition": "FOREIGN KEY (cuenta_id, junta_id) REFERENCES cuentas_bancarias(cuenta_id, junta_id)",
+      "columns_from": [
+        "cuenta_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "cuenta_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_movimientos_pago",
+      "table_name": "movimientos",
+      "target": "pagos",
+      "definition": "FOREIGN KEY (pago_id, junta_id) REFERENCES pagos(pago_id, junta_id)",
+      "columns_from": [
+        "pago_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "pago_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "movimientos_junta_id_fkey",
+      "table_name": "movimientos",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "movimientos_usuario_id_fkey",
+      "table_name": "movimientos",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "fk_pago_detalle_cargo",
+      "table_name": "pago_detalle",
+      "target": "cargos",
+      "definition": "FOREIGN KEY (cargo_id, conexion_id, junta_id) REFERENCES cargos(cargo_id, conexion_id, junta_id)",
+      "columns_from": [
+        "cargo_id",
+        "conexion_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "cargo_id",
+        "conexion_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_pago_detalle_pago",
+      "table_name": "pago_detalle",
+      "target": "pagos",
+      "definition": "FOREIGN KEY (pago_id, conexion_id, junta_id) REFERENCES pagos(pago_id, conexion_id, junta_id)",
+      "columns_from": [
+        "pago_id",
+        "conexion_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "pago_id",
+        "conexion_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "pago_detalle_junta_id_fkey",
+      "table_name": "pago_detalle",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_pagos_conexion",
+      "table_name": "pagos",
+      "target": "conexiones",
+      "definition": "FOREIGN KEY (conexion_id, junta_id) REFERENCES conexiones(conexion_id, junta_id)",
+      "columns_from": [
+        "conexion_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "conexion_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_pagos_talonario",
+      "table_name": "pagos",
+      "target": "talonarios",
+      "definition": "FOREIGN KEY (talonario_id, junta_id) REFERENCES talonarios(talonario_id, junta_id)",
+      "columns_from": [
+        "talonario_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "talonario_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "pagos_junta_id_fkey",
+      "table_name": "pagos",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "pagos_usuario_id_fkey",
+      "table_name": "pagos",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "fk_pegue_requisitos_pegue",
+      "table_name": "pegue_requisitos",
+      "target": "pegues",
+      "definition": "FOREIGN KEY (pegue_id, junta_id) REFERENCES pegues(pegue_id, junta_id)",
+      "columns_from": [
+        "pegue_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "pegue_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "pegue_requisitos_junta_id_fkey",
+      "table_name": "pegue_requisitos",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_pegues_abonado",
+      "table_name": "pegues",
+      "target": "abonados",
+      "definition": "FOREIGN KEY (abonado_id, junta_id) REFERENCES abonados(abonado_id, junta_id)",
+      "columns_from": [
+        "abonado_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "abonado_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_pegues_calle",
+      "table_name": "pegues",
+      "target": "calles",
+      "definition": "FOREIGN KEY (calle_id, junta_id) REFERENCES calles(calle_id, junta_id)",
+      "columns_from": [
+        "calle_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "calle_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_pegues_cargo",
+      "table_name": "pegues",
+      "target": "cargos",
+      "definition": "FOREIGN KEY (cargo_id, junta_id) REFERENCES cargos(cargo_id, junta_id)",
+      "columns_from": [
+        "cargo_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "cargo_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_pegues_conexion",
+      "table_name": "pegues",
+      "target": "conexiones",
+      "definition": "FOREIGN KEY (conexion_id, junta_id) REFERENCES conexiones(conexion_id, junta_id)",
+      "columns_from": [
+        "conexion_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "conexion_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_pegues_tarifa",
+      "table_name": "pegues",
+      "target": "tipos_tarifa",
+      "definition": "FOREIGN KEY (tipo_tarifa_id, junta_id) REFERENCES tipos_tarifa(tipo_tarifa_id, junta_id)",
+      "columns_from": [
+        "tipo_tarifa_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "tipo_tarifa_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "pegues_junta_id_fkey",
+      "table_name": "pegues",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "pegues_usuario_id_fkey",
+      "table_name": "pegues",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "fk_reclamos_conexion",
+      "table_name": "reclamos",
+      "target": "conexiones",
+      "definition": "FOREIGN KEY (conexion_id, junta_id) REFERENCES conexiones(conexion_id, junta_id)",
+      "columns_from": [
+        "conexion_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "conexion_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "reclamos_junta_id_fkey",
+      "table_name": "reclamos",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "reclamos_usuario_id_fkey",
+      "table_name": "reclamos",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "fk_reconexiones_cargo",
+      "table_name": "reconexiones",
+      "target": "cargos",
+      "definition": "FOREIGN KEY (cargo_id, junta_id) REFERENCES cargos(cargo_id, junta_id)",
+      "columns_from": [
+        "cargo_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "cargo_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_reconexiones_suspension",
+      "table_name": "reconexiones",
+      "target": "suspensiones",
+      "definition": "FOREIGN KEY (suspension_id, junta_id) REFERENCES suspensiones(suspension_id, junta_id)",
+      "columns_from": [
+        "suspension_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "suspension_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "reconexiones_junta_id_fkey",
+      "table_name": "reconexiones",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "reconexiones_usuario_id_fkey",
+      "table_name": "reconexiones",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "rol_permiso_permiso_id_fkey",
+      "table_name": "rol_permiso",
+      "target": "permisos",
+      "definition": "FOREIGN KEY (permiso_id) REFERENCES permisos(permiso_id)",
+      "columns_from": [
+        "permiso_id"
+      ],
+      "columns_to": [
+        "permiso_id"
+      ]
+    },
+    {
+      "name": "rol_permiso_rol_id_fkey",
+      "table_name": "rol_permiso",
+      "target": "roles",
+      "definition": "FOREIGN KEY (rol_id) REFERENCES roles(rol_id)",
+      "columns_from": [
+        "rol_id"
+      ],
+      "columns_to": [
+        "rol_id"
+      ]
+    },
+    {
+      "name": "fk_saldos_cuenta",
+      "table_name": "saldos_bancarios",
+      "target": "cuentas_bancarias",
+      "definition": "FOREIGN KEY (cuenta_id, junta_id) REFERENCES cuentas_bancarias(cuenta_id, junta_id)",
+      "columns_from": [
+        "cuenta_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "cuenta_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "saldos_bancarios_junta_id_fkey",
+      "table_name": "saldos_bancarios",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "saldos_bancarios_usuario_id_fkey",
+      "table_name": "saldos_bancarios",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "sectores_junta_id_fkey",
+      "table_name": "sectores",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_suspensiones_conexion",
+      "table_name": "suspensiones",
+      "target": "conexiones",
+      "definition": "FOREIGN KEY (conexion_id, junta_id) REFERENCES conexiones(conexion_id, junta_id)",
+      "columns_from": [
+        "conexion_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "conexion_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "suspensiones_junta_id_fkey",
+      "table_name": "suspensiones",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "suspensiones_usuario_id_fkey",
+      "table_name": "suspensiones",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "fk_talonarios_conexion",
+      "table_name": "talonarios",
+      "target": "conexiones",
+      "definition": "FOREIGN KEY (conexion_id, junta_id) REFERENCES conexiones(conexion_id, junta_id)",
+      "columns_from": [
+        "conexion_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "conexion_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "talonarios_junta_id_fkey",
+      "table_name": "talonarios",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "fk_tarifas_tipo",
+      "table_name": "tarifas",
+      "target": "tipos_tarifa",
+      "definition": "FOREIGN KEY (tipo_tarifa_id, junta_id) REFERENCES tipos_tarifa(tipo_tarifa_id, junta_id)",
+      "columns_from": [
+        "tipo_tarifa_id",
+        "junta_id"
+      ],
+      "columns_to": [
+        "tipo_tarifa_id",
+        "junta_id"
+      ]
+    },
+    {
+      "name": "tarifas_junta_id_fkey",
+      "table_name": "tarifas",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "tipos_tarifa_junta_id_fkey",
+      "table_name": "tipos_tarifa",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "usuario_junta_rol_junta_id_fkey",
+      "table_name": "usuario_junta_rol",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "usuario_junta_rol_rol_id_fkey",
+      "table_name": "usuario_junta_rol",
+      "target": "roles",
+      "definition": "FOREIGN KEY (rol_id) REFERENCES roles(rol_id)",
+      "columns_from": [
+        "rol_id"
+      ],
+      "columns_to": [
+        "rol_id"
+      ]
+    },
+    {
+      "name": "usuario_junta_rol_usuario_id_fkey",
+      "table_name": "usuario_junta_rol",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    }
+  ],
+  "indexes": [
+    {
+      "name": "ix_asambleas_junta_fecha",
+      "table_name": "asambleas",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_asambleas_junta_fecha ON public.asambleas USING btree (junta_id, fecha_hora)",
+      "predicate": null,
+      "expressions": [
+        "junta_id",
+        "fecha_hora"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "timestamptz_ops",
+          "expression": "fecha_hora",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_asistencias_junta",
+      "table_name": "asistencias",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_asistencias_junta ON public.asistencias USING btree (junta_id)",
+      "predicate": null,
+      "expressions": [
+        "junta_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_bitacora_junta_fecha",
+      "table_name": "bitacora",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_bitacora_junta_fecha ON public.bitacora USING btree (junta_id, fecha DESC)",
+      "predicate": null,
+      "expressions": [
+        "junta_id",
+        "fecha"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        },
+        {
+          "asc": false,
+          "nulls": "first",
+          "opclass": "timestamptz_ops",
+          "expression": "fecha",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_calendario_junta",
+      "table_name": "calendario_distribucion",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_calendario_junta ON public.calendario_distribucion USING btree (junta_id)",
+      "predicate": null,
+      "expressions": [
+        "junta_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_cargos_conexion_estado",
+      "table_name": "cargos",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_cargos_conexion_estado ON public.cargos USING btree (conexion_id, estado)",
+      "predicate": null,
+      "expressions": [
+        "conexion_id",
+        "estado"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "conexion_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "text_ops",
+          "expression": "estado",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_cargos_junta_vencimiento",
+      "table_name": "cargos",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_cargos_junta_vencimiento ON public.cargos USING btree (junta_id, estado, fecha_vencimiento)",
+      "predicate": null,
+      "expressions": [
+        "junta_id",
+        "estado",
+        "fecha_vencimiento"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "text_ops",
+          "expression": "estado",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "date_ops",
+          "expression": "fecha_vencimiento",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_conexiones_abonado",
+      "table_name": "conexiones",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_conexiones_abonado ON public.conexiones USING btree (abonado_id)",
+      "predicate": null,
+      "expressions": [
+        "abonado_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "abonado_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_conexiones_calle",
+      "table_name": "conexiones",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_conexiones_calle ON public.conexiones USING btree (calle_id)",
+      "predicate": null,
+      "expressions": [
+        "calle_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "calle_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_fotos_junta",
+      "table_name": "fotos_incidencia",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_fotos_junta ON public.fotos_incidencia USING btree (junta_id)",
+      "predicate": null,
+      "expressions": [
+        "junta_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_historial_conexion_fecha",
+      "table_name": "conexion_estado_historial",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_historial_conexion_fecha ON public.conexion_estado_historial USING btree (conexion_id, fecha)",
+      "predicate": null,
+      "expressions": [
+        "conexion_id",
+        "fecha"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "conexion_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "timestamptz_ops",
+          "expression": "fecha",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_historial_junta",
+      "table_name": "conexion_estado_historial",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_historial_junta ON public.conexion_estado_historial USING btree (junta_id)",
+      "predicate": null,
+      "expressions": [
+        "junta_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_interrupciones_junta",
+      "table_name": "interrupciones",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_interrupciones_junta ON public.interrupciones USING btree (junta_id, fecha_inicio)",
+      "predicate": null,
+      "expressions": [
+        "junta_id",
+        "fecha_inicio"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "timestamptz_ops",
+          "expression": "fecha_inicio",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_justificaciones_junta",
+      "table_name": "justificaciones",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_justificaciones_junta ON public.justificaciones USING btree (junta_id)",
+      "predicate": null,
+      "expressions": [
+        "junta_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_mantenimientos_junta",
+      "table_name": "mantenimientos",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_mantenimientos_junta ON public.mantenimientos USING btree (junta_id, estado)",
+      "predicate": null,
+      "expressions": [
+        "junta_id",
+        "estado"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "text_ops",
+          "expression": "estado",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_movimientos_junta_fecha_tipo",
+      "table_name": "movimientos",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_movimientos_junta_fecha_tipo ON public.movimientos USING btree (junta_id, fecha, tipo)",
+      "predicate": null,
+      "expressions": [
+        "junta_id",
+        "fecha",
+        "tipo"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "date_ops",
+          "expression": "fecha",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "text_ops",
+          "expression": "tipo",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_pago_detalle_cargo",
+      "table_name": "pago_detalle",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_pago_detalle_cargo ON public.pago_detalle USING btree (cargo_id)",
+      "predicate": null,
+      "expressions": [
+        "cargo_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int8_ops",
+          "expression": "cargo_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_pago_detalle_junta",
+      "table_name": "pago_detalle",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_pago_detalle_junta ON public.pago_detalle USING btree (junta_id)",
+      "predicate": null,
+      "expressions": [
+        "junta_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_pagos_conexion_fecha",
+      "table_name": "pagos",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_pagos_conexion_fecha ON public.pagos USING btree (conexion_id, fecha_pago)",
+      "predicate": null,
+      "expressions": [
+        "conexion_id",
+        "fecha_pago"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "conexion_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "date_ops",
+          "expression": "fecha_pago",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_pagos_junta_fecha",
+      "table_name": "pagos",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_pagos_junta_fecha ON public.pagos USING btree (junta_id, fecha_pago)",
+      "predicate": null,
+      "expressions": [
+        "junta_id",
+        "fecha_pago"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "date_ops",
+          "expression": "fecha_pago",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_pegue_requisitos_junta",
+      "table_name": "pegue_requisitos",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_pegue_requisitos_junta ON public.pegue_requisitos USING btree (junta_id)",
+      "predicate": null,
+      "expressions": [
+        "junta_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_pegues_junta_estado",
+      "table_name": "pegues",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_pegues_junta_estado ON public.pegues USING btree (junta_id, estado)",
+      "predicate": null,
+      "expressions": [
+        "junta_id",
+        "estado"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "text_ops",
+          "expression": "estado",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_reclamos_junta_estado",
+      "table_name": "reclamos",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_reclamos_junta_estado ON public.reclamos USING btree (junta_id, estado)",
+      "predicate": null,
+      "expressions": [
+        "junta_id",
+        "estado"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "text_ops",
+          "expression": "estado",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_reconexiones_junta",
+      "table_name": "reconexiones",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_reconexiones_junta ON public.reconexiones USING btree (junta_id)",
+      "predicate": null,
+      "expressions": [
+        "junta_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_saldos_junta",
+      "table_name": "saldos_bancarios",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_saldos_junta ON public.saldos_bancarios USING btree (junta_id)",
+      "predicate": null,
+      "expressions": [
+        "junta_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_suspensiones_junta",
+      "table_name": "suspensiones",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_suspensiones_junta ON public.suspensiones USING btree (junta_id)",
+      "predicate": null,
+      "expressions": [
+        "junta_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_talonarios_junta",
+      "table_name": "talonarios",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_talonarios_junta ON public.talonarios USING btree (junta_id)",
+      "predicate": null,
+      "expressions": [
+        "junta_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_tarifas_junta",
+      "table_name": "tarifas",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_tarifas_junta ON public.tarifas USING btree (junta_id)",
+      "predicate": null,
+      "expressions": [
+        "junta_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_usuario_junta_rol_junta",
+      "table_name": "usuario_junta_rol",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_usuario_junta_rol_junta ON public.usuario_junta_rol USING btree (junta_id)",
+      "predicate": null,
+      "expressions": [
+        "junta_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "uq_cargos_mensualidad",
+      "table_name": "cargos",
+      "is_unique": true,
+      "method": "btree",
+      "definition": "CREATE UNIQUE INDEX uq_cargos_mensualidad ON public.cargos USING btree (conexion_id, periodo) WHERE (((tipo)::text = 'MENSUALIDAD'::text) AND ((estado)::text <> 'ANULADO'::text))",
+      "predicate": "(((tipo)::text = 'MENSUALIDAD'::text) AND ((estado)::text <> 'ANULADO'::text))",
+      "expressions": [
+        "conexion_id",
+        "periodo"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "conexion_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "date_ops",
+          "expression": "periodo",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "uq_cargos_multa",
+      "table_name": "cargos",
+      "is_unique": true,
+      "method": "btree",
+      "definition": "CREATE UNIQUE INDEX uq_cargos_multa ON public.cargos USING btree (conexion_id, asamblea_id) WHERE (((tipo)::text = 'MULTA_ASAMBLEA'::text) AND ((estado)::text <> 'ANULADO'::text))",
+      "predicate": "(((tipo)::text = 'MULTA_ASAMBLEA'::text) AND ((estado)::text <> 'ANULADO'::text))",
+      "expressions": [
+        "conexion_id",
+        "asamblea_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "conexion_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "asamblea_id",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "uq_juntas_nombre_municipio",
+      "table_name": "juntas",
+      "is_unique": true,
+      "method": "btree",
+      "definition": "CREATE UNIQUE INDEX uq_juntas_nombre_municipio ON public.juntas USING btree (nombre, COALESCE(municipio, ''::character varying))",
+      "predicate": null,
+      "expressions": [
+        "nombre",
+        "COALESCE(municipio, ''::character varying)"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "text_ops",
+          "expression": "nombre",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "text_ops",
+          "expression": "COALESCE(municipio, ''::character varying)",
+          "isExpression": true
+        }
+      ]
+    }
+  ]
+}

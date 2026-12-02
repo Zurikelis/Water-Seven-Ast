@@ -1,0 +1,6 @@
+/node_modules/
+/.husky/_/
+*.log
+.env
+.env.*
+!.env.example

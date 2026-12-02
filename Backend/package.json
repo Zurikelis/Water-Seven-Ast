@@ -1,0 +1,49 @@
+{
+  "name": "junta-agua-backend",
+  "version": "0.1.7",
+  "scripts": {
+    "test": "vitest run",
+    "dev": "tsx watch --env-file-if-exists=.env src/server.ts",
+    "build": "tsc -p tsconfig.json",
+    "start": "node --env-file-if-exists=.env dist/server.js",
+    "typecheck": "tsc --noEmit -p tsconfig.tools.json",
+    "db:pull": "drizzle-kit pull && node scripts/normalize-db-schema.mjs && node scripts/snapshot-development-behavior.mjs",
+    "db:check": "tsx scripts/check-db.ts",
+    "dev:security-demo": "tsx scripts/security-demo.ts",
+    "security:check": "tsx scripts/check-security-schema.ts",
+    "security:key": "node scripts/create-local-secret.mjs",
+    "smoke:security-demo": "tsx scripts/smoke-security-demo.ts"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1169.0",
+    "@aws-sdk/s3-request-presigner": "^3.1169.0",
+    "@fastify/cookie": "^11.1.5",
+    "@fastify/cors": "^11.4.0",
+    "@fastify/rate-limit": "^11.2.2",
+    "@fastify/static": "^10.1.10",
+    "@fastify/swagger": "^9.9.3",
+    "@fastify/swagger-ui": "^6.1.2",
+    "argon2": "^0.45.2",
+    "bcryptjs": "^3.0.3",
+    "dotenv": "^18.0.9",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.8",
+    "fastify-type-provider-zod": "^7.0.0",
+    "jose": "^6.2.15",
+    "nodemailer": "^10.3.1",
+    "pg": "^8.23.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.5.15",
+    "@types/node": "^24.19.2",
+    "@types/nodemailer": "^8.0.2",
+    "@types/pg": "^8.23.1",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.15",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.0"
+  }
+}

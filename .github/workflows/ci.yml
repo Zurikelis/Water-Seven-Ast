@@ -1,0 +1,117 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+env:
+  HUSKY: '0'
+
+jobs:
+  backend:
+    name: Backend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            Backend/package-lock.json
+      - name: Instalar herramientas y backend
+        run: |
+          npm ci
+          npm ci --prefix Backend
+      - name: Tipos, pruebas y compilación
+        run: npm run check:backend
+
+  frontend:
+    name: Frontend
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            Frontend/package-lock.json
+      - name: Instalar herramientas y frontend
+        run: |
+          npm ci
+          npm ci --prefix Frontend
+      - name: Lint, tipos y compilación
+        run: npm run check:frontend
+
+  e2e-shard:
+    name: E2E fragmento ${{ matrix.shard }}/3
+    needs: [backend, frontend]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        shard: [1, 2, 3]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: '24'
+          cache: npm
+          cache-dependency-path: |
+            package-lock.json
+            Backend/package-lock.json
+            Frontend/package-lock.json
+      - name: Instalar dependencias
+        run: |
+          npm ci
+          npm run setup
+      - name: Instalar Chromium y dependencias del sistema
+        run: npx playwright install --with-deps chromium
+        working-directory: Frontend
+      - name: Probar flujos completos con base local aislada (fragmento ${{ matrix.shard }}/3)
+        run: npm --prefix Frontend run test:e2e -- --shard=${{ matrix.shard }}/3
+      - name: Guardar diagnóstico si fallan las pruebas
+        if: failure()
+        uses: actions/upload-artifact@b7c566a772e6b6bfb58ed0dc250532a479d7789f # v6
+        with:
+          name: playwright-failure-${{ matrix.shard }}
+          path: |
+            Frontend/playwright-report/
+            Frontend/test-results/
+          if-no-files-found: ignore
+          retention-days: 7
+
+  # Conserva el nombre «E2E» que exige la regla de la rama (.github/rulesets/main.json).
+  e2e:
+    name: E2E
+    needs: [e2e-shard]
+    if: ${{ always() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    steps:
+      - name: Comprobar que los tres fragmentos terminaron bien
+        run: |
+          if [ "${{ needs.e2e-shard.result }}" != "success" ]; then
+            echo "E2E: resultado de los fragmentos = ${{ needs.e2e-shard.result }}"
+            exit 1
+          fi

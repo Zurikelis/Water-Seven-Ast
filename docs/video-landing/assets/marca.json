@@ -1,0 +1,36 @@
+{
+  "marca": "Water Seven",
+  "alias": "Water 7",
+  "sitio": "https://water-7.site",
+  "descripcion": "Gestión de juntas de agua: abonados, conexiones, cobros y pagos, morosidad, asambleas, finanzas y reportes, con roles y permisos.",
+  "creditos": "Proyecto de los alumnos de Seminario y Taller de Software, UNICAH Campus DES, III Periodo 2026 (autoría de los estudiantes; no es patrocinio).",
+  "paleta": {
+    "fondo": "#ffffff",
+    "texto": "#0a0a0a",
+    "texto_suave": "#737373",
+    "borde": "#e5e5e5",
+    "primario_azul": "#155dfc",
+    "piso_centro_sugerido": "#f5f9fc",
+    "piso_esquinas_sugerido": "#e9eff6",
+    "cola_cursiva_gris": "#8b8b92",
+    "oscuro_fondo": "#0a0a0a",
+    "oscuro_tarjeta": "#141414",
+    "oscuro_borde": "#2a2a2a"
+  },
+  "tipografia": {
+    "titulos_y_texto": "Geist Variable (assets/fuentes/)",
+    "cola_cursiva": "Instrument Serif (NO está en el repo; descargar de Google Fonts, licencia OFL)"
+  },
+  "textos": {
+    "badge_hero": "Gestión de juntas de agua",
+    "titulo_hero": "Administra tu junta de agua en un solo lugar",
+    "boton_hero": "Crear cuenta",
+    "linea_cierre": "Administra tu junta de agua en un solo lugar",
+    "cola_cierre_cursiva": "cada gota, bien cuidada.",
+    "secciones_landing": ["Hero", "Acerca", "Módulos", "Funciones", "Primeros pasos", "Preguntas frecuentes", "Nuestro equipo", "Llamado a la acción", "Footer"],
+    "funciones": ["Abonados y conexiones", "Cobros y pagos", "Servicio", "Asambleas", "Finanzas y reportes", "Catálogos y configuración", "Usuarios, roles y permisos", "Bitácora", "Varias juntas"],
+    "primeros_pasos": ["Datos de la junta", "Parámetros", "Tarifas y catálogos", "Administrador"],
+    "derechos": "© Propiedad de los alumnos de Seminario de Software III Parcial de la UNICAH, Campus DES."
+  },
+  "lideres_equipo": ["Backend", "Frontend", "DBA", "QA"]
+}
