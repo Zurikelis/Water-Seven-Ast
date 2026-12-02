@@ -5,7 +5,7 @@ import {
   ChartColumnIcon, FileCheck2Icon, ChevronRightIcon, ClipboardCheckIcon,
   FilePlus2Icon, HandCoinsIcon, HistoryIcon, LandmarkIcon, ListIcon, ReceiptTextIcon, ScaleIcon,
   ShieldIcon, TagsIcon, UserCogIcon, UsersIcon, MailPlusIcon, WalletIcon, BadgePercentIcon,
-  MapPinIcon, SignpostIcon, TagIcon, CircleDollarSignIcon, UserPlusIcon, PlugIcon, PauseCircleIcon, MessageSquareIcon, SlidersHorizontalIcon, LayoutDashboardIcon,
+  MapPinIcon, SignpostIcon, TagIcon, CircleDollarSignIcon, UserPlusIcon, PlugIcon, PauseCircleIcon, MessageSquareIcon, SlidersHorizontalIcon, LayoutDashboardIcon, SparklesIcon,
 } from "lucide-react"
 import { useAuth } from "@/components/auth-provider"
 import { NavUser } from "@/components/nav-user"
@@ -66,7 +66,11 @@ export function AppSidebar({ ...props }: React.ComponentProps<typeof Sidebar>) {
     {
       // El Dashboard es la pantalla de inicio de la junta: se adapta a los permisos de la cuenta, así que siempre se ofrece.
       titulo: "General",
-      entradas: [{ title: "Dashboard", url: "/dashboard", icon: LayoutDashboardIcon, allowed: true }],
+      entradas: [
+        { title: "Dashboard", url: "/dashboard", icon: LayoutDashboardIcon, allowed: true },
+        // TODO(Backend/DBA): condicionar al permiso `ia.consultar` cuando exista.
+        { title: "Asistente IA", url: "/asistente-ia", icon: SparklesIcon, allowed: true },
+      ],
     },
     {
       titulo: "Administración",

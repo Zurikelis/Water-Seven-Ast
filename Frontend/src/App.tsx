@@ -24,6 +24,7 @@ import FinanzasSaldosPage from "@/pages/finanzas-saldos"
 import TarifasConexionesPage from "@/pages/tarifas-conexiones"
 import ConexionPage from "@/pages/conexion"
 import AbonadosPage from "@/pages/abonados"
+import AsistenteIAPage from "@/pages/asistente-ia"
 import ConexionesPage from "@/pages/conexiones"
 import ConfiguracionPage from "@/pages/configuracion"
 import ReclamosPage from "@/pages/reclamos"
@@ -63,6 +64,8 @@ export default function App() {
         <Route element={<ScopedAppLayout />}>
           {/* El superadministrador entra a la junta y ve su parte administrativa, pero no el dashboard ni los módulos operativos. */}
           <Route element={<BloquearSuperadmin />}><Route path="dashboard" element={<DashboardPage />} /></Route>
+          {/* TODO(Backend/DBA): proteger con el permiso `ia.consultar` cuando exista; en el maquetado basta con no ser superadmin. */}
+          <Route element={<BloquearSuperadmin />}><Route path="asistente-ia" element={<AsistenteIAPage />} /></Route>
           <Route element={<BloquearSuperadmin />}>
           <Route element={<RequireAuth permission="abonados.ver" />}>
             <Route path="abonados" element={<AbonadosPage />} />

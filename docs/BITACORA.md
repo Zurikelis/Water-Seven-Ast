@@ -1,5 +1,12 @@
 # Bitácora
 
+### 2026-12-01 · Frontend · Maquetado del módulo Asistente IA
+- Pidió: responsable de Frontend; trabajo en la rama `pantallaIA` (la crea y sube el usuario).
+- Qué: pantalla `/asistente-ia` solo de diseño UX/UI, sin lógica ni llamadas, con el asistente **Mizu** (imagen de castor en `Frontend/public/asistente-ia.png`). Bienvenida «Hola, <primer nombre de la sesión>» con «¿Cómo puedo ayudarte hoy?» y tres preguntas rápidas; conversación de ejemplo con tarjetas de respuesta para IA-01 (abonados), IA-02 (estado de cuentas) e IA-03 (recaudación), rechazo fuera de alcance y estado de carga; campo de texto con botón Enviar grande; preguntas sugeridas en acordeón (4 formulaciones por capacidad). Placeholder del campo: «Pregunta sobre abonados, mora o recaudación…». Imagen de Mizu optimizada (~100 KB) con los colores ajustados por la responsable. El código de la capacidad se muestra como texto tenue al pie de cada tarjeta (a decidir si se queda). Comportamiento de la bienvenida con el chat funcional (se oculta al enviar el primer mensaje) documentado en la solicitud a Backend. Diseño según leyes de Gestalt y UX (comentadas al inicio de la página). Entrada «Asistente IA» bajo el Dashboard; ruta bloqueada para el superadmin.
+- Por qué: requerimiento «Módulo de IA» del tercer parcial; los datos quemados sirven de contrato para Backend.
+- Archivos: `Frontend/src/pages/asistente-ia.tsx`, `Frontend/src/lib/modulos/ia-mock.ts`, `Frontend/src/App.tsx`, `Frontend/src/components/app-sidebar.tsx`; solicitud `backend/2026-12-01T10-00-00-api-asistente-ia.md` e índice.
+- Bloqueos: API de Backend y permiso `ia.consultar` (DBA) pendientes; por ahora la ruta solo exige no ser superadmin. Sin compilar ni probar en esta entrada.
+
 ### 2026-11-26 · Frontend (excepción de carril) · Fecha de corte de Cierre de cuentas como combo con buscador
 - Pidió: responsable de Backend; misma excepción de carril de la entrada anterior.
 - Qué: en Finanzas → Cierre de cuentas, «Fecha de corte» pasa de `Select` a `ComboboxFiltro` (el mismo de Bitácora) con buscador sin acentos ni mayúsculas y formato «Mes Año» («Octubre 2026»); la pantalla sigue mostrando la fecha exacta («Cuentas al 31/10/2026»). Helper `mesAnio` en `lib/modulos/formato.ts`; `ComboboxFiltro` recibe un `id` opcional para su etiqueta visible. La lista pasa de los últimos 12 meses a los últimos 60 (constante `MESES_DE_CORTES`): con 12 nunca crecía y los cortes más viejos quedaban fuera de alcance.

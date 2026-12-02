@@ -39,6 +39,7 @@ Actualizado: 2026-11-25. Generado con `node docs/solicitudes/generar-indice.mjs`
 | `backend/2026-11-23T23-40-00-fixture-vistas-conciliaciones-y-truncate-en-e2e.md` | 2026-11-23 | alta | atendida | 2026-11-24 — resuelta por el PR #53: vistas por rondas (B64) y reinicio con `session_replication_role` local (B62) en Backend y en las 11 E2E. |
 | `backend/2026-11-24T16-40-54-usuario-al-aceptar-invitacion-y-campo-en-desbordes.md` | 2026-11-24 | media | pendiente | — |
 | `backend/2026-11-25T00-11-16-fecha-de-pago-futura.md` | 2026-11-25 | media | pendiente | — |
+| `backend/2026-12-01T10-00-00-api-asistente-ia.md` | 2026-12-01 | media | pendiente | — |
 | `backend/2026-11-25T01-05-00-categorias-y-destino-contable-con-finanzas-editar.md` | 2026-11-25 | alta | rechazada | 2026-11-25 — retirada por el solicitante: las categorías son un catálogo global, no por junta; se espera nueva decisión. |
 
 ## Para Frontend
