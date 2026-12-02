@@ -9,7 +9,7 @@ beforeAll(async () => { f = await startFixture(); }, 60_000);
 beforeEach(async () => { await f.reset(); ids = await seedOperacion(f.db); });
 afterAll(async () => { await f?.close(); });
 
-it('T1: catálogo y sesión publican los 35 permisos; rol desconocido conserva cero', async () => {
+it('T1: catálogo y sesión publican los 36 permisos; rol desconocido conserva cero', async () => {
   const root = await f.token('demo.root');
   expect((await f.req('GET', '/permisos', root)).json().map((p: { code: string }) => p.code).sort()).toEqual([...knownPermissions].sort());
   const me = (await f.req('GET', '/auth/me', await f.token())).json();

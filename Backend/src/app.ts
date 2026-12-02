@@ -15,10 +15,11 @@ import { AlmacenamientoFotosS3,type AlmacenamientoFotos } from './modules/foto-p
 import { registerFotoPerfil } from './modules/foto-perfil/foto-perfil.routes.js';
 import { AlmacenamientoSellosS3, type AlmacenamientoSellos } from './modules/sello-recibo/almacenamiento.js';
 import { registerSelloRecibo } from './modules/sello-recibo/sello-recibo.routes.js';
+import { ClienteOpenAi } from './modules/asistente-ia/openai.js';
 
 export type { AppConfig } from './config/env.js';
 
-export async function buildApp(config: AppConfig, options: { security?: SecurityRuntime; registroMailer?: RegistroMailer; invitacionesMailer?: InvitacionesMailer; almacenamientoFotos?: AlmacenamientoFotos; almacenamientoSellos?: AlmacenamientoSellos } = {}): Promise<FastifyInstance> {
+export async function buildApp(config: AppConfig, options: { security?: SecurityRuntime; registroMailer?: RegistroMailer; invitacionesMailer?: InvitacionesMailer; almacenamientoFotos?: AlmacenamientoFotos; almacenamientoSellos?: AlmacenamientoSellos; openAiFetch?: typeof fetch } = {}): Promise<FastifyInstance> {
   const app = Fastify({
     logger: config.nodeEnv === 'test' ? false : { redact: ['req.headers.authorization', 'req.headers.cookie', 'res.headers["set-cookie"]'],
       serializers: { req: req => ({method:req.method,url:String(req.url).replace(/(\/invitaciones\/)[^/?]+/g,'$1[redactado]'),remoteAddress:req.ip}) } },
@@ -45,8 +46,9 @@ export async function buildApp(config: AppConfig, options: { security?: Security
   await app.register(healthRoutes);
   if (options.security) {
     const security = options.security;
-    if (config.apiPrefix) await app.register(async api => { await registerSecurity(api, security, config.apiPrefix); }, { prefix: config.apiPrefix });
-    else await registerSecurity(app, security);
+    const openAi = config.openAi && new ClienteOpenAi(config.openAi, options.openAiFetch);
+    if (config.apiPrefix) await app.register(async api => { await registerSecurity(api, security, config.apiPrefix, openAi); }, { prefix: config.apiPrefix });
+    else await registerSecurity(app, security, '', openAi);
   }
 
   await registerRegistro(app, options.security, config, options.registroMailer);

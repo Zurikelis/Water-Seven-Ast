@@ -16,7 +16,7 @@ it('S2: todo permiso sigue el formato modulo.accion', () => {
   for (const permission of knownPermissions) expect(permission).toMatch(/^[a-z]+\.[a-z_]+$/);
 });
 
-it('E1: catálogo de 35 permisos, sin grupos retirados', () => {
-  expect(knownPermissions).toHaveLength(35);
+it('E1: catálogo de 36 permisos, sin grupos retirados', () => {
+  expect(knownPermissions).toHaveLength(36);
   expect(knownPermissions.some(code => /^(cargos|pagos|mensualidades)\./.test(code))).toBe(false);
 });

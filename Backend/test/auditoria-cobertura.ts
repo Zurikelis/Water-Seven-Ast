@@ -6,6 +6,12 @@ function grupo(prueba: string, origen: CoberturaAuditoria['origen'], filas: [str
   for (const [ruta, acciones, tabla, condicion] of filas) coberturaAuditoria.push({ ruta, acciones: acciones ? acciones.split(',') : [], tabla, origen, prueba, ...(condicion ? { condicion } : {}) });
 }
 const j = '/juntas/{juntaId}';
+grupo('asistente-ia-historial.test.ts', 'excepcion', [
+  [`POST ${j}/asistente-ia/consultas`, '', 'ia_conversaciones, ia_mensajes',
+    'Guarda un turno en el historial privado del actor. Sin auditoría de negocio.'],
+  [`DELETE ${j}/asistente-ia/conversaciones/{conversacionId}`, '', 'ia_conversaciones, ia_mensajes',
+    'Borra una conversación privada del actor y sus mensajes. Sin auditoría de negocio.'],
+]);
 grupo('conciliaciones-sql-integration.test.ts', 'API', [
   [`POST ${j}/conciliaciones`, 'CREAR_CONCILIACION', 'conciliaciones', 'Solo al generar; replay no agrega evento'],
 ]);

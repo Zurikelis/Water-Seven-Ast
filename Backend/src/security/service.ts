@@ -15,6 +15,7 @@ export const defaultSecuritySettings: SecuritySettings = {
 export type NewUser = { dni: string; username: string; email: string; firstName: string; middleName?: string | null; lastName: string; secondLastName?: string | null; password: string; roleIds: number[] };
 export type MemberView = ReturnType<typeof publicUser> & { roleIds: number[] };
 export type RoleView = { id: number; code: string; name: string; description: string | null; permissions: string[]; juntaId: number; active: boolean };
+type ActorOptions = Omit<TransactionOptions, 'detalleDuplicado'> & { forbidInactiveAccount?: boolean };
 const unauthenticated = () => new AppError('UNAUTHORIZED', 'Sesión no válida o vencida');
 const globalOnly = (user: User) => {
   if (!user.superadmin) throw new AppError('FORBIDDEN', 'Esta operación requiere superadministrador');
@@ -41,12 +42,15 @@ export class SecurityService {
       session.lastUsed.getTime() + this.settings.idleSeconds * 1000 <= now.getTime()) throw unauthenticated();
   }
   async withActor<T>(identity: Identity, work: (tx: SecurityTx, user: User) => Promise<T>, allowPasswordChange = false,
-    opciones: Omit<TransactionOptions, 'detalleDuplicado'> = {}): Promise<T> {
+    { forbidInactiveAccount, ...opciones }: ActorOptions = {}): Promise<T> {
     return this.repository.transaction(async (tx) => {
       const now = this.now();
       tx.auditIp = identity.ip ?? null;
       const user = await tx.user(identity.userId, true);
       const session = await tx.session(identity.sessionId);
+      if (forbidInactiveAccount && user && !user.active && session?.userId === user.id) {
+        throw new AppError('FORBIDDEN', 'La cuenta no está activa');
+      }
       this.validSession(user, session, now);
       if (user.mustChangePassword && !allowPasswordChange) throw new AppError('FORBIDDEN', 'Debe cambiar su contraseña antes de continuar');
       await tx.rows('UPDATE public.auth_sesiones SET ultimo_uso=$2 WHERE sesion_id=$1', [identity.sessionId, now]);

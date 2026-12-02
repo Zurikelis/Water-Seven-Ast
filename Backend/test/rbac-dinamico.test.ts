@@ -117,7 +117,7 @@ it('creación administrativa de junta genera plantilla con cinco roles y permiso
   const junta=(await f.req('POST','/juntas',root,{nombre:'Nueva plantilla'},201)).json().id;
   const roles=await f.db.query<{codigo:string;n:number}>("SELECT r.codigo,count(rp.permiso_id)::int AS n FROM roles r LEFT JOIN roles_permisos rp USING(rol_id) WHERE r.junta_id=$1 GROUP BY r.rol_id ORDER BY r.codigo",[junta]);
   expect(roles.rows).toHaveLength(5);
-  expect(roles.rows.find(r => r.codigo===`admin_j${junta}`)?.n).toBe(35);
+  expect(roles.rows.find(r => r.codigo===`admin_j${junta}`)?.n).toBe(36);
   expect(roles.rows.filter(r => r.codigo!==`admin_j${junta}`).every(r => r.n===0)).toBe(true);
 });
 it('dos PUT concurrentes reemplazan conjuntos completos, nunca mezclan permisos', async () => {

@@ -1642,6 +1642,25 @@ END
 $function$
 ;
 
+CREATE OR REPLACE FUNCTION public.sp_purgar_conversaciones_ia(p_dias integer DEFAULT 90)
+ RETURNS integer
+ LANGUAGE plpgsql
+AS $function$
+DECLARE
+    v_borradas integer;
+BEGIN
+    IF p_dias IS NULL OR p_dias < 30 THEN
+        RAISE EXCEPTION 'p_dias debe ser 30 o mayor';
+    END IF;
+
+    DELETE FROM public.ia_conversaciones
+     WHERE actualizada_en < now() - make_interval(days => p_dias);
+    GET DIAGNOSTICS v_borradas = ROW_COUNT;
+    RETURN v_borradas;
+END
+$function$
+;
+
 CREATE OR REPLACE FUNCTION public.sp_purgar_invitaciones(p_dias integer DEFAULT 90)
  RETURNS integer
  LANGUAGE plpgsql

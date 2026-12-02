@@ -451,6 +451,42 @@
       ]
     },
     {
+      "name": "ia_conversaciones_junta_id_fkey",
+      "table_name": "ia_conversaciones",
+      "target": "juntas",
+      "definition": "FOREIGN KEY (junta_id) REFERENCES juntas(junta_id)",
+      "columns_from": [
+        "junta_id"
+      ],
+      "columns_to": [
+        "junta_id"
+      ]
+    },
+    {
+      "name": "ia_conversaciones_usuario_id_fkey",
+      "table_name": "ia_conversaciones",
+      "target": "usuarios",
+      "definition": "FOREIGN KEY (usuario_id) REFERENCES usuarios(usuario_id)",
+      "columns_from": [
+        "usuario_id"
+      ],
+      "columns_to": [
+        "usuario_id"
+      ]
+    },
+    {
+      "name": "ia_mensajes_conversacion_id_fkey",
+      "table_name": "ia_mensajes",
+      "target": "ia_conversaciones",
+      "definition": "FOREIGN KEY (conversacion_id) REFERENCES ia_conversaciones(conversacion_id) ON DELETE CASCADE",
+      "columns_from": [
+        "conversacion_id"
+      ],
+      "columns_to": [
+        "conversacion_id"
+      ]
+    },
+    {
       "name": "importacion_abonados_junta_id_fkey",
       "table_name": "importacion_abonados",
       "target": "juntas",
@@ -1840,6 +1876,90 @@
           "nulls": "last",
           "opclass": "date_ops",
           "expression": "fecha",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_ia_conversaciones_actualizada",
+      "table_name": "ia_conversaciones",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_ia_conversaciones_actualizada ON public.ia_conversaciones USING btree (actualizada_en)",
+      "predicate": null,
+      "expressions": [
+        "actualizada_en"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "timestamptz_ops",
+          "expression": "actualizada_en",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_ia_conversaciones_usuario",
+      "table_name": "ia_conversaciones",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_ia_conversaciones_usuario ON public.ia_conversaciones USING btree (usuario_id, junta_id, actualizada_en DESC)",
+      "predicate": null,
+      "expressions": [
+        "usuario_id",
+        "junta_id",
+        "actualizada_en"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "usuario_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int4_ops",
+          "expression": "junta_id",
+          "isExpression": false
+        },
+        {
+          "asc": false,
+          "nulls": "first",
+          "opclass": "timestamptz_ops",
+          "expression": "actualizada_en",
+          "isExpression": false
+        }
+      ]
+    },
+    {
+      "name": "ix_ia_mensajes_conversacion",
+      "table_name": "ia_mensajes",
+      "is_unique": false,
+      "method": "btree",
+      "definition": "CREATE INDEX ix_ia_mensajes_conversacion ON public.ia_mensajes USING btree (conversacion_id, mensaje_id)",
+      "predicate": null,
+      "expressions": [
+        "conversacion_id",
+        "mensaje_id"
+      ],
+      "snapshot_columns": [
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int8_ops",
+          "expression": "conversacion_id",
+          "isExpression": false
+        },
+        {
+          "asc": true,
+          "nulls": "last",
+          "opclass": "int8_ops",
+          "expression": "mensaje_id",
           "isExpression": false
         }
       ]

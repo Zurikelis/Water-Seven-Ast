@@ -2,6 +2,17 @@ import { describe, expect, it } from 'vitest';
 import { loadConfig } from '../src/config/env.js';
 
 describe('loadConfig', () => {
+  it('configura OpenAI solo con clave y exige un modelo explícito', () => {
+    expect(loadConfig({ OPENAI_API_KEY: '', OPENAI_MODEL: '', OPENAI_BASE_URL: '' }).openAi).toBeUndefined();
+    expect(() => loadConfig({ OPENAI_API_KEY: 'clave-ficticia', OPENAI_MODEL: ' ' })).toThrow(
+      /^Configuración inválida: OPENAI_MODEL: Es obligatorio cuando se configura OPENAI_API_KEY$/,
+    );
+    expect(loadConfig({ OPENAI_API_KEY: 'clave-ficticia', OPENAI_MODEL: 'modelo-prueba' }).openAi).toEqual({
+      apiKey: 'clave-ficticia', model: 'modelo-prueba', baseUrl: 'https://api.openai.com/v1',
+    });
+    expect(loadConfig({ OPENAI_API_KEY: 'clave-ficticia', OPENAI_MODEL: 'modelo-prueba', OPENAI_BASE_URL: 'https://modelo.test/api' })
+      .openAi?.baseUrl).toBe('https://modelo.test/api');
+  });
   it('foto opcional: faltan variables y sigue arrancando; completas usa solo credenciales explícitas',()=>{
     expect(loadConfig({AWS_ACCESS_KEY_ID:'id-de-prueba'}).fotosPerfil).toBeUndefined();
     const env={AWS_ENDPOINT_URL_S3:'https://storage.example.test',AWS_ACCESS_KEY_ID:'id-de-prueba',AWS_SECRET_ACCESS_KEY:'secreto-falso',AWS_REGION:'us-east-2'};
