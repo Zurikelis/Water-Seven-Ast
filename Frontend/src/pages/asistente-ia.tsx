@@ -1,4 +1,4 @@
-import { CalendarRangeIcon, CircleAlertIcon, CopyIcon, SendIcon, UsersIcon, WalletIcon } from "lucide-react"
+import { CalendarRangeIcon, CircleAlertIcon, CircleHelpIcon, CopyIcon, DropletIcon, MessageSquareWarningIcon, SendIcon, UsersIcon, WalletIcon } from "lucide-react"
 import type { LucideIcon } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
@@ -18,7 +18,7 @@ import { consultarAsistenteIA, leerConversacionIA } from "@/lib/modulos/asistent
 import { CAPACIDADES, MAX_PREGUNTA_IA, type CodigoCapacidad, type MensajeIA, type MotivoRechazo, type RespuestaIA } from "@/lib/modulos/contratos-asistente-ia"
 import { lempiras } from "@/lib/modulos/dinero"
 
-const ICONOS: Record<CodigoCapacidad, LucideIcon> = { "IA-01": UsersIcon, "IA-02": WalletIcon, "IA-03": CalendarRangeIcon }
+const ICONOS: Record<CodigoCapacidad, LucideIcon> = { "IA-00": CircleHelpIcon, "IA-01": UsersIcon, "IA-02": WalletIcon, "IA-03": CalendarRangeIcon, "IA-04": MessageSquareWarningIcon, "IA-05": DropletIcon }
 const TITULOS_RECHAZO: Record<MotivoRechazo, string> = {
   fuera_de_alcance: "Consulta fuera de alcance",
   sin_permiso: "Sin permiso para esta consulta",
@@ -68,6 +68,7 @@ function TarjetaRespuesta({ r }: { r: RespuestaIA }) {
       </CardHeader>
     </Card>
   }
+  if (r.tipo === "ayuda") return null
   const Icono = ICONOS[r.codigo]
   const nombre = CAPACIDADES.find((c) => c.codigo === r.codigo)?.nombre
   return <Card size="sm">
@@ -86,6 +87,17 @@ function TarjetaRespuesta({ r }: { r: RespuestaIA }) {
           <Dato etiqueta="En mora" valor={r.enMora} />
           <Dato etiqueta="Población" valor={r.poblacion} />
         </>}
+        {r.tipo === "reclamos" && <>
+          <Dato etiqueta="Abiertos" valor={r.abiertos} />
+          <Dato etiqueta="En proceso" valor={r.enProceso} />
+          <Dato etiqueta="Resueltos" valor={r.resueltos} />
+          <Dato etiqueta="Rechazados" valor={r.rechazados} />
+        </>}
+        {r.tipo === "servicio" && <>
+          <Dato etiqueta="Mantenimientos pendientes" valor={r.mantenimientosPendientes} />
+          <Dato etiqueta="En proceso" valor={r.mantenimientosEnProceso} />
+          <Dato etiqueta="Interrupciones activas" valor={r.interrupcionesActivas} />
+        </>}
         {r.tipo === "recaudacion" && <>
           <Dato etiqueta="Monto recaudado" valor={lempiras(r.monto)} />
           <Dato etiqueta="Pagos válidos" valor={r.pagosValidos} />
@@ -93,7 +105,7 @@ function TarjetaRespuesta({ r }: { r: RespuestaIA }) {
         </>}
       </dl>
       <p className="mt-3 flex items-center justify-between gap-2 text-xs text-muted-foreground">
-        <span>{r.tipo === "cuentas" ? `Fecha de corte: ${fecha(r.fechaCorte)}` : r.tipo === "abonados" ? `Consultado el ${fecha(r.fechaConsulta)}` : "Pagos válidos registrados en el sistema"}</span>
+        <span>{r.tipo === "cuentas" ? `Fecha de corte: ${fecha(r.fechaCorte)}` : r.tipo === "recaudacion" ? "Pagos válidos registrados en el sistema" : `Consultado el ${fecha(r.fechaConsulta)}`}</span>
         <span>{r.codigo}</span>
       </p>
     </CardContent>
@@ -139,6 +151,8 @@ function AsistenteIAContenido({ juntaId }: { juntaId: number }) {
   // El saludo usa el primer nombre de la cuenta activa; ya viene en la sesión, no requiere cambios en Backend.
   const auth = useAuth()
   const nombre = auth.session?.user.name.trim().split(/\s+/)[0] ?? ""
+  // Solo sugiere lo que el rol puede consultar; el servidor vuelve a comprobar cada permiso (V76).
+  const capacidades = CAPACIDADES.filter((c) => c.permiso === null || auth.can(c.permiso))
   const [pregunta, setPregunta] = useState("")
   const [mensajes, setMensajes] = useState<MensajeIA[]>([])
   const [activa, setActiva] = useState<string | null>(null)
@@ -349,8 +363,8 @@ function AsistenteIAContenido({ juntaId }: { juntaId: number }) {
           <CardDescription>Toca una para enviarla.</CardDescription>
         </CardHeader>
         <CardContent>
-          <Accordion type="single" collapsible defaultValue={CAPACIDADES[0].codigo}>
-            {CAPACIDADES.map((c) => {
+          <Accordion type="single" collapsible defaultValue={capacidades[0]?.codigo}>
+            {capacidades.map((c) => {
               const Icono = ICONOS[c.codigo]
               return <AccordionItem key={c.codigo} value={c.codigo}>
                 <AccordionTrigger><span className="flex items-center gap-2"><Icono className="size-4 shrink-0 text-primary" aria-hidden="true" />{c.nombre}</span></AccordionTrigger>

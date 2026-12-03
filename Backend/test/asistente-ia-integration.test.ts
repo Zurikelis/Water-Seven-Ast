@@ -122,11 +122,11 @@ it('consulta las tres capacidades con datos de su junta y envía al proveedor so
     messages: [{ role: 'system', content: expect.stringContaining(hoy) }, { role: 'user', content: '¿Cuántos abonados tiene la junta?' }],
   });
   expect(cuerpo.tools.map((tool: { function: { name: string } }) => tool.function.name)).toEqual([
-    'ia01_resumen_abonados', 'ia02_estado_cuentas', 'ia03_recaudacion', 'fuera_de_alcance',
+    'ia01_resumen_abonados', 'ia02_estado_cuentas', 'ia03_recaudacion', 'ia04_reclamos', 'ia05_servicio', 'ia00_ayuda', 'fuera_de_alcance',
   ]);
   for (const tool of cuerpo.tools) expect(tool.function).toMatchObject({ strict: true, parameters: { additionalProperties: false } });
   expect(cuerpo.tools.map((tool: { function: { parameters: { required: string[] } } }) => tool.function.parameters.required))
-    .toEqual([[], [], ['desde', 'hasta'], []]);
+    .toEqual([[], [], ['desde', 'hasta'], [], [], [], []]);
   for (const call of enviar.mock.calls) {
     expect(String(call[1]?.body)).not.toMatch(/DatoPrivado|Demo Junta|juntaId|71\.15|56\.78|77\.77|clave-ficticia/);
   }

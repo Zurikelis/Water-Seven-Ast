@@ -12,10 +12,19 @@ import {
 import type { ClienteOpenAi } from './openai.js';
 
 const mensajes = {
-  fuera_de_alcance: 'Puedo responder consultas sobre abonados, estado de cuentas y recaudación de tu junta.',
+  fuera_de_alcance: 'No puedo responder eso. Pregúntame «¿qué puedo consultar?» para ver lo que tu rol puede consultar.',
   sin_permiso: 'Tu rol no tiene el permiso necesario para consultar estos datos.',
   argumentos_invalidos: 'No se pudo interpretar la consulta. Si indicas un período, usa fechas válidas en orden, hasta hoy y con un máximo de 366 días.',
 } satisfies Record<MotivoRechazo, string>;
+
+// Capacidades por módulo: cada rol solo ve y consulta las de los permisos que su junta le asignó (V23, V76).
+const CAPACIDADES = [
+  { codigo: 'IA-01', herramienta: 'ia01_resumen_abonados', permiso: 'abonados.ver', nombre: 'Abonados', ejemplo: '«¿Cuántos abonados activos hay?»' },
+  { codigo: 'IA-02', herramienta: 'ia02_estado_cuentas', permiso: 'cobros.ver', nombre: 'Estado de cuentas', ejemplo: '«¿Cuántos abonados están en mora?»' },
+  { codigo: 'IA-03', herramienta: 'ia03_recaudacion', permiso: 'cobros.ver', nombre: 'Recaudación', ejemplo: '«¿Cuánto se recaudó este mes?»' },
+  { codigo: 'IA-04', herramienta: 'ia04_reclamos', permiso: 'reclamos.ver', nombre: 'Reclamos', ejemplo: '«¿Cuántos reclamos están abiertos?»' },
+  { codigo: 'IA-05', herramienta: 'ia05_servicio', permiso: 'servicio.ver', nombre: 'Servicio', ejemplo: '«¿Hay interrupciones o mantenimientos pendientes?»' },
+] as const;
 
 // Texto para la persona: fecha civil dd/mm/aaaa y dinero con separador de miles, sin aritmética con Number (RULES §7.2).
 const fechaCivil = (iso: string) => iso.split('-').reverse().join('/');
@@ -37,7 +46,14 @@ async function resolverTurno(repo: AsistenteIaRepository, juntaId: number, permi
   if (seleccion.nombre === 'fuera_de_alcance' || seleccion.nombre === 'argumentos_invalidos') {
     return rechazo(seleccion.nombre);
   }
-  const permiso = seleccion.nombre === 'ia01_resumen_abonados' ? 'abonados.ver' : 'cobros.ver';
+  if (seleccion.nombre === 'ia00_ayuda') {
+    const capacidades = CAPACIDADES.filter(c => permisos.includes(c.permiso));
+    const texto = capacidades.length
+      ? `Según los permisos de tu rol, puedo ayudarte con:\n${capacidades.map(c => `• ${c.nombre}: ${c.ejemplo}`).join('\n')}`
+      : 'Tu rol aún no tiene permisos de consulta en ningún módulo. Pide al administrador de tu junta que te los asigne.';
+    return { texto, respuesta: { tipo: 'ayuda', codigo: 'IA-00', capacidades: capacidades.map(c => c.codigo) } };
+  }
+  const permiso = CAPACIDADES.find(c => c.herramienta === seleccion.nombre)!.permiso;
   if (!permisos.includes(permiso)) return rechazo('sin_permiso');
 
   switch (seleccion.nombre) {
@@ -57,6 +73,22 @@ async function resolverTurno(repo: AsistenteIaRepository, juntaId: number, permi
         respuesta: { tipo: 'cuentas', codigo: 'IA-02', ...resumen },
       };
     }
+    case 'ia04_reclamos': {
+      const resumen = await repo.reclamos(juntaId);
+      const { abiertos, enProceso, resueltos, rechazados, fechaConsulta } = resumen;
+      return {
+        texto: `Al ${fechaCivil(fechaConsulta)}, entre reclamos, solicitudes y consultas hay ${abiertos} abiertos y ${enProceso} en proceso; ${resueltos} resueltos y ${rechazados} rechazados en total.`,
+        respuesta: { tipo: 'reclamos', codigo: 'IA-04', ...resumen },
+      };
+    }
+    case 'ia05_servicio': {
+      const resumen = await repo.servicio(juntaId);
+      const { mantenimientosPendientes, mantenimientosEnProceso, interrupcionesActivas, fechaConsulta } = resumen;
+      return {
+        texto: `Al ${fechaCivil(fechaConsulta)}, hay ${mantenimientosPendientes} mantenimientos pendientes, ${mantenimientosEnProceso} en proceso y ${interrupcionesActivas} interrupciones del servicio activas.`,
+        respuesta: { tipo: 'servicio', codigo: 'IA-05', ...resumen },
+      };
+    }
     case 'ia03_recaudacion': {
       const { desde, hasta } = seleccion.argumentos;
       const resumen = await repo.recaudacion(juntaId, desde, hasta);
@@ -72,7 +104,9 @@ const permisosPorRespuesta = {
   abonados: 'abonados.ver',
   cuentas: 'cobros.ver',
   recaudacion: 'cobros.ver',
-} satisfies Record<Exclude<RespuestaIa['tipo'], 'rechazo'>, string>;
+  reclamos: 'reclamos.ver',
+  servicio: 'servicio.ver',
+} satisfies Record<Exclude<RespuestaIa['tipo'], 'rechazo' | 'ayuda'>, string>;
 
 export function asistenteIaRoutes(route: GuardedRoute, service: SecurityService, openAi?: ClienteOpenAi) {
   const opciones = { permission: 'ia.consultar', tag: 'Asistente IA', forbidInactiveAccount: true };
@@ -130,7 +164,7 @@ export function asistenteIaRoutes(route: GuardedRoute, service: SecurityService,
         const validacion = respuestaIaSchema.safeParse(mensaje.respuesta);
         if (!validacion.success) throw new AppError('INTERNAL_ERROR', 'No se pudo leer la respuesta del asistente de IA');
         const respuesta = validacion.data;
-        if (respuesta.tipo !== 'rechazo' && !membresia?.permissions.includes(permisosPorRespuesta[respuesta.tipo])) {
+        if (respuesta.tipo !== 'rechazo' && respuesta.tipo !== 'ayuda' && !membresia?.permissions.includes(permisosPorRespuesta[respuesta.tipo])) {
           return { ...mensaje, ...rechazo('sin_permiso', 'Ya no tienes permiso para ver este dato.') };
         }
         return { ...mensaje, respuesta };

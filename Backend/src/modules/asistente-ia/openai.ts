@@ -15,6 +15,9 @@ const herramienta = z.discriminatedUnion('nombre', [
   z.object({ nombre: z.literal('ia01_resumen_abonados'), argumentos: sinArgumentos }),
   z.object({ nombre: z.literal('ia02_estado_cuentas'), argumentos: sinArgumentos }),
   z.object({ nombre: z.literal('ia03_recaudacion'), argumentos: periodo }),
+  z.object({ nombre: z.literal('ia04_reclamos'), argumentos: sinArgumentos }),
+  z.object({ nombre: z.literal('ia05_servicio'), argumentos: sinArgumentos }),
+  z.object({ nombre: z.literal('ia00_ayuda'), argumentos: sinArgumentos }),
   z.object({ nombre: z.literal('fuera_de_alcance'), argumentos: sinArgumentos }),
 ]);
 
@@ -42,6 +45,21 @@ const herramientas = [
       required: ['desde', 'hasta'],
       additionalProperties: false,
     },
+  },
+  {
+    name: 'ia04_reclamos',
+    description: 'Conteos de reclamos, solicitudes y consultas de la junta por estado (abiertos, en proceso, resueltos, rechazados).',
+    parameters: sinPropiedades,
+  },
+  {
+    name: 'ia05_servicio',
+    description: 'Estado del servicio de agua: mantenimientos pendientes y en proceso, e interrupciones activas ahora.',
+    parameters: sinPropiedades,
+  },
+  {
+    name: 'ia00_ayuda',
+    description: 'Qué puede consultar el usuario, qué hace su rol o en qué le puede ayudar Mizu (saludos y preguntas de ayuda).',
+    parameters: sinPropiedades,
   },
   {
     name: 'fuera_de_alcance',
