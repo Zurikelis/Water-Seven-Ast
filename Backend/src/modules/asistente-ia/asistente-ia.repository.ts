@@ -4,6 +4,8 @@ import type { RespuestaIa, TurnoIa } from './asistente-ia.schema.js';
 
 type Abonados = Omit<Extract<RespuestaIa, { tipo: 'abonados' }>, 'tipo' | 'codigo'>;
 type Cuentas = Omit<Extract<RespuestaIa, { tipo: 'cuentas' }>, 'tipo' | 'codigo'>;
+type Reclamos = Omit<Extract<RespuestaIa, { tipo: 'reclamos' }>, 'tipo' | 'codigo'>;
+type Servicio = Omit<Extract<RespuestaIa, { tipo: 'servicio' }>, 'tipo' | 'codigo'>;
 type Recaudacion = Pick<Extract<RespuestaIa, { tipo: 'recaudacion' }>, 'monto' | 'pagosValidos'>;
 type Propietario = { juntaId: number; usuarioId: number };
 type Conversacion = { conversacionId: string; titulo: string };
@@ -132,5 +134,27 @@ export class AsistenteIaRepository {
       FROM public.pagos
       WHERE junta_id=$1 AND estado='registrado' AND estado_verificacion <> 'rechazado'
         AND fecha_pago BETWEEN $2::date AND $3::date`, [juntaId, desde, hasta])).rows[0]!;
+  }
+
+  async reclamos(juntaId: number): Promise<Reclamos> {
+    return (await this.connection.query<Reclamos>(`
+      SELECT count(*) FILTER (WHERE estado='abierto')::int AS abiertos,
+        count(*) FILTER (WHERE estado='en_proceso')::int AS "enProceso",
+        count(*) FILTER (WHERE estado='resuelto')::int AS resueltos,
+        count(*) FILTER (WHERE estado='rechazado')::int AS rechazados,
+        public.fn_hoy()::text AS "fechaConsulta"
+      FROM public.reclamos WHERE junta_id=$1`, [juntaId])).rows[0]!;
+  }
+
+  async servicio(juntaId: number): Promise<Servicio> {
+    return (await this.connection.query<Servicio>(`
+      SELECT
+        (SELECT count(*) FROM public.mantenimientos WHERE junta_id=$1 AND estado='pendiente')::int AS "mantenimientosPendientes",
+        (SELECT count(*) FROM public.mantenimientos WHERE junta_id=$1 AND estado='en_proceso')::int AS "mantenimientosEnProceso",
+        (SELECT count(*) FROM public.interrupciones i
+          JOIN public.calles c ON c.calle_id=i.calle_id
+          JOIN public.sectores s ON s.sector_id=c.sector_id
+          WHERE s.junta_id=$1 AND i.fecha_inicio <= now() AND i.fecha_fin IS NULL)::int AS "interrupcionesActivas",
+        public.fn_hoy()::text AS "fechaConsulta"`, [juntaId])).rows[0]!;
   }
 }

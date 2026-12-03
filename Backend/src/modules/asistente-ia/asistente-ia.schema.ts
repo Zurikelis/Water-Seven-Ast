@@ -30,6 +30,18 @@ export const respuestaIaSchema = z.discriminatedUnion('tipo', [
     tipo: z.literal('recaudacion'), codigo: z.literal('IA-03'), desde: isoDate, hasta: isoDate,
     monto: z.string().regex(/^-?\d+\.\d{2}$/), moneda: z.literal('HNL'), pagosValidos: conteo,
   }),
+  z.strictObject({
+    tipo: z.literal('reclamos'), codigo: z.literal('IA-04'),
+    abiertos: conteo, enProceso: conteo, resueltos: conteo, rechazados: conteo, fechaConsulta: isoDate,
+  }),
+  z.strictObject({
+    tipo: z.literal('servicio'), codigo: z.literal('IA-05'),
+    mantenimientosPendientes: conteo, mantenimientosEnProceso: conteo, interrupcionesActivas: conteo, fechaConsulta: isoDate,
+  }),
+  z.strictObject({
+    tipo: z.literal('ayuda'), codigo: z.literal('IA-00'),
+    capacidades: z.array(z.enum(['IA-01', 'IA-02', 'IA-03', 'IA-04', 'IA-05'])),
+  }),
   z.strictObject({ tipo: z.literal('rechazo'), motivo, mensaje: z.string() }),
 ]);
 
